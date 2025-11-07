@@ -4,6 +4,7 @@ import { defineConfig } from 'vite';
 import { dependencies } from './package.json';
 
 export default defineConfig(() => ({
+	base: './',
 	server: { fs: { allow: ['.', '../shared'] } },
 	build: {
 		target: 'chrome89',

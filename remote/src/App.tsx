@@ -1,7 +1,11 @@
 import { useEffect } from 'react';
+import { useId } from 'react-id-generator';
 import Counter from './components/Counter';
 
 export default () => {
+
+	const id = useId()
+
 	useEffect(() => {
 		console.log('Remote useEffect');
 	}, []);
@@ -37,6 +41,7 @@ export default () => {
 				</svg>
 			</div>
 			<div style={{ marginTop: '10px', fontSize: '25px' }}>I'm the remote app</div>
+			<div style={{ marginTop: '10px', fontSize: '25px' }}>UseId: {id}</div>
 			<Counter />
 		</div>
 	);

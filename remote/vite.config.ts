@@ -7,6 +7,7 @@ import { dependencies } from './package.json';
 export default defineConfig(({ mode }) => {
 	const selfEnv = loadEnv(mode, process.cwd());
 	return {
+		base: './',
 		server: {
 			fs: {
 				allow: ['.', '../shared'],
