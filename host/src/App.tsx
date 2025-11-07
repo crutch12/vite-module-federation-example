@@ -2,10 +2,13 @@ import { lazy, Suspense, useEffect } from 'react';
 import { of, tap } from 'rxjs';
 import './App.css';
 import Counter from './components/Counter';
+import { mf } from './mf';
 
 const Remote = lazy(
 	// @ts-ignore
-	async () => import('remote/remote-app'),
+	// async () => import('remote/remote-app'),
+	// @ts-expect-error
+	() => mf.loadRemote('remote/remote-app'),
 );
 
 export default () => {
